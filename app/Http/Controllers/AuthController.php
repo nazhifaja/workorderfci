@@ -46,9 +46,11 @@ class AuthController extends Controller
 
     private function redirectBasedOnRole($user)
     {
-        if ($user->role === 'produksi') {
+        $role = strtolower($user->role);
+        
+        if ($role === 'produksi') {
             return redirect('/produksi/dashboard');
-        } elseif ($user->role === 'inventory') {
+        } elseif ($role === 'inventory') {
             return redirect('/inventory/dashboard');
         }
         // If role is unknown, logout and redirect to login to prevent infinite loop

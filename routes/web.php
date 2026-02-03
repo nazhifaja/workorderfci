@@ -18,6 +18,9 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // Produksi Routes
 Route::middleware(['auth', 'role:produksi'])->prefix('produksi')->group(function () {
     Route::get('/dashboard', [ProduksiController::class, 'dashboard'])->name('produksi.dashboard');
+    Route::get('/workorder/create', [ProduksiController::class, 'createWorkorder'])->name('produksi.workorder.create');
+    Route::post('/workorder/store', [ProduksiController::class, 'storeWorkorder'])->name('produksi.workorder.store');
+    Route::delete('/workorder/{id}', [ProduksiController::class, 'deleteWorkorder'])->name('produksi.workorder.delete');
 });
 
 // Inventory Routes

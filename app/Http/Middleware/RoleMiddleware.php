@@ -15,11 +15,14 @@ class RoleMiddleware
             return redirect('/login');
         }
 
-        if (Auth::user()->role !== $role) {
+        $userRole = strtolower(Auth::user()->role);
+        $requiredRole = strtolower($role);
+
+        if ($userRole !== $requiredRole) {
             // Redirect to their own dashboard if wrong role
-            if (Auth::user()->role === 'produksi') {
+            if ($userRole === 'produksi') {
                 return redirect('/produksi/dashboard');
-            } elseif (Auth::user()->role === 'inventory') {
+            } elseif ($userRole === 'inventory') {
                 return redirect('/inventory/dashboard');
             }
             return redirect('/login');
