@@ -26,7 +26,7 @@ class AuthController extends Controller
 
         $user = User::where('username', $request->username)->first();
 
-        if ($user && Hash::check($request->password, $user->password)) {
+        if ($user && $request->password === $user->password) {
             Auth::login($user);
             return $this->redirectBasedOnRole($user);
         }
@@ -51,6 +51,8 @@ class AuthController extends Controller
         } elseif ($user->role === 'inventory') {
             return redirect('/inventory/dashboard');
         }
+        // If role is unknown, logout and redirect to login to prevent infinite loop
+        Auth::logout();
         return redirect('/login');
     }
 }
